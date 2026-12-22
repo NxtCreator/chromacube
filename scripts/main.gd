@@ -15,7 +15,7 @@ var level := [
 ]
 
 var grid := []
-var player_start := Vector2.ZERO
+var player_start := Vector2i.ZERO
 var player_pos := Vector2i.ZERO
 var draw_pos := Vector2.ZERO
 var moving := false
