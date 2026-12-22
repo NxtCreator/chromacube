@@ -83,8 +83,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	moving = true
 	var tween := create_tween()
 	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
-	tween.finished.connect(func(): moving = false)
-	queue_redraw()
+	tween.finished.connect(func(): 
+		moving = false
+		queue_redraw()
+	)
 
 func _process(_delta: float) -> void:
 	if moving:
