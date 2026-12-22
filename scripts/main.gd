@@ -52,6 +52,7 @@ func _ready() -> void:
 	global_position = offset
 	player_pos = player_start
 	draw_pos = Vector2(player_start)
+	coloured[player_start] = true
 
 func _draw() -> void:
 	for y in grid.size():
@@ -60,7 +61,10 @@ func _draw() -> void:
 			if grid[y][x] == "#":
 				colour = Color("#404855")
 			elif grid[y][x] == '.':
-				colour = Color("#897456")
+				if Vector2i(x, y) in coloured:
+					colour = Color("#fe8a7f")
+				else:
+					colour = Color("#897456")
 			draw_rect(Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), colour)
 	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
 
@@ -89,8 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_redraw()
 	)
 	for tile in path:
-		coloured[Vector2i(tile)] = true
-		print(coloured.size())
+		coloured[tile] = true
 
 func _process(_delta: float) -> void:
 	if moving:
