@@ -17,7 +17,6 @@ var level := [
 var grid := []
 var player_start := Vector2.ZERO
 var floor_count := 0
-
 func _ready() -> void:
 	for y in level.size():
 		var row := []
@@ -30,8 +29,11 @@ func _ready() -> void:
 				floor_count += 1
 			row.append(c)
 		grid.append(row)
-	print("Floot count: ", floor_count)
-	print(grid[7][4])
+		
+	var screen_size := get_viewport_rect().size
+	var level_size := Vector2(grid[0].size() * TILE, grid.size() * TILE)
+	var offset = (screen_size - level_size) / 2
+	global_position = offset
 
 func _draw() -> void:
 	for y in grid.size():
