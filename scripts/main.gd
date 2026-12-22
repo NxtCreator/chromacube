@@ -20,6 +20,7 @@ var player_pos := Vector2i.ZERO
 var draw_pos := Vector2.ZERO
 var moving := false
 var floor_count := 0
+var coloured := {}
 
 func is_floor(pos: Vector2i) -> bool:
 	return grid[pos.y][pos.x] == "."
@@ -87,6 +88,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		moving = false
 		queue_redraw()
 	)
+	for tile in path:
+		coloured[Vector2i(tile)] = true
+		print(coloured.size())
 
 func _process(_delta: float) -> void:
 	if moving:
