@@ -17,6 +17,18 @@ var level := [
 var grid := []
 var player_start := Vector2.ZERO
 var floor_count := 0
+
+func is_floor(pos: Vector2i) -> bool:
+	return grid[pos.y][pos.x] == "."
+
+func slide(from: Vector2i, dir: Vector2i) -> Array[Vector2i]:
+	var path: Array[Vector2i] = []
+	var pos := from
+	while is_floor(pos + dir):
+		pos += dir
+		path.append(pos)
+	return path
+
 func _ready() -> void:
 	for y in level.size():
 		var row := []
@@ -34,6 +46,9 @@ func _ready() -> void:
 	var level_size := Vector2(grid[0].size() * TILE, grid.size() * TILE)
 	var offset = (screen_size - level_size) / 2
 	global_position = offset
+	print(slide(player_start, Vector2i.LEFT))
+	#print(is_floor(Vector2i(3, 7)))   # should be true
+	#print(is_floor(Vector2i(0, 0)))   # should be false
 
 func _draw() -> void:
 	for y in grid.size():
