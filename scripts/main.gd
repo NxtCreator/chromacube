@@ -1,5 +1,7 @@
 extends Node2D
 
+const TILE := 48
+
 var level := [
 	"#########",
 	"#...#...#",
@@ -30,3 +32,13 @@ func _ready() -> void:
 		grid.append(row)
 	print("Floot count: ", floor_count)
 	print(grid[7][4])
+
+func _draw() -> void:
+	for y in grid.size():
+		for x in grid[y].size():
+			var colour
+			if grid[y][x] == "#":
+				colour = Color("#404855")
+			elif grid[y][x] == '.':
+				colour = Color("#897456")
+			draw_rect(Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), colour)
