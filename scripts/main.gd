@@ -17,6 +17,8 @@ var level := [
 var grid := []
 var player_start := Vector2.ZERO
 var player_pos := Vector2i.ZERO
+var draw_pos := Vector2.ZERO
+var moving := false
 var floor_count := 0
 
 func is_floor(pos: Vector2i) -> bool:
@@ -48,9 +50,7 @@ func _ready() -> void:
 	var offset = (screen_size - level_size) / 2
 	global_position = offset
 	player_pos = player_start
-	print(slide(player_start, Vector2i.LEFT))
-	#print(is_floor(Vector2i(3, 7)))   # should be true
-	#print(is_floor(Vector2i(0, 0)))   # should be false
+	draw_pos = Vector2(player_start)
 
 func _draw() -> void:
 	for y in grid.size():
@@ -61,9 +61,10 @@ func _draw() -> void:
 			elif grid[y][x] == '.':
 				colour = Color("#897456")
 			draw_rect(Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), colour)
-	draw_rect(Rect2(Vector2(player_pos) * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
+	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
 
 func _unhandled_input(event: InputEvent) -> void:
+	if moving: return
 	var dir := Vector2i.ZERO
 	if event.is_action_pressed("ui_left"):
 		dir = Vector2i.LEFT
@@ -79,4 +80,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if path.is_empty():
 		return
 	player_pos = path.back()
+	moving = true
+	var tween := create_tween()
+	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
+	tween.finished.connect(func(): moving = false)
 	queue_redraw()
+
+func _process(_delta: float) -> void:
+	if moving:
+		queue_redraw()
