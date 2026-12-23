@@ -91,6 +91,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	tween.finished.connect(func(): 
 		moving = false
 		queue_redraw()
+		if coloured.size() == floor_count:
+			print("Congrats! You win")
 	)
 
 func _process(_delta: float) -> void:
