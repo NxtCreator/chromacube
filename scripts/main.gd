@@ -15,15 +15,39 @@ var levels := [
 		"#########"
 	],
 	[
-		"#########",
-		"#...#...#",
-		"#.#.#.#.#",
-		"#.......#",
-		"###.#.###",
-		"#...#...#",
-		"#.#####.#",
-		"#...P...#",
-		"#########"
+		"######",
+		"#....##",
+		"#......#",
+		"##..P..#",
+		"##.....#",
+		"########"
+	],
+	[
+		"#######",
+		"#.....#",
+		"#...P.#",
+		"#.....#",
+		"#..####",
+		"#######"
+	],
+	[
+		"#######",
+		"#.#.#.#",
+		"#...#.#",
+		"#..P..#",
+		"#...#.#",
+		"##....#",
+		"#######"
+	],
+	[
+		"##########",
+		"#........#",
+		"#.P....#.#",
+		"#.##.....#",
+		"#.######.#",
+		"#........#",
+		"#.#......#",
+		"##########"
 	],
 ]
 
@@ -56,7 +80,7 @@ func load_level(index: int) -> void:
 		grid.append(row)
 		
 	var screen_size := get_viewport_rect().size
-	var level_size := Vector2(grid[0].size() * TILE, grid.size() * TILE)
+	var level_size := Vector2(widest_row(grid) * TILE, grid.size() * TILE)
 	var offset = (screen_size - level_size) / 2
 	global_position = offset
 	player_pos = player_start
@@ -65,6 +89,10 @@ func load_level(index: int) -> void:
 	reset_state()
 
 func is_floor(pos: Vector2i) -> bool:
+	if pos.y < 0 or pos.y >= grid.size():
+		return false
+	if pos.x < 0 or pos.x >= grid[pos.y].size():
+		return false
 	return grid[pos.y][pos.x] == "."
 
 func slide(from: Vector2i, dir: Vector2i) -> Array[Vector2i]:
@@ -85,6 +113,13 @@ func reset_state() -> void:
 	if tween:
 		tween.kill()
 	queue_redraw()
+
+func widest_row(arr: Array) -> int:
+	var widest := [].size()
+	for row in arr:
+		if row.size() > widest:
+			widest = row.size()
+	return widest
 
 func _ready() -> void:
 	load_level(0)
@@ -129,6 +164,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
 	tween.finished.connect(func(): 
 		moving = false
+		coloured[player_pos] = true
 		queue_redraw()
 		if coloured.size() == floor_count:
 			won = true
