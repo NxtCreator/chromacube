@@ -132,8 +132,6 @@ func widest_row(arr: Array) -> int:
 
 func _ready() -> void:
 	load_level(0)
-	print(touches_floor(0, 0))     # corner wall of level 1
-	print(touches_floor(-5, -5))   # far outside the map
 
 
 func _draw() -> void:
@@ -141,7 +139,11 @@ func _draw() -> void:
 		for x in grid[y].size():
 			var colour
 			if grid[y][x] == "#":
-				colour = Color("#404855")
+				if touches_floor(x, y):
+					colour = Color("#404855")
+				else:
+					colour = Color("#1c1c28")
+					
 			elif grid[y][x] == '.':
 				if Vector2i(x, y) in coloured:
 					colour = Color("#fe8a7f")
