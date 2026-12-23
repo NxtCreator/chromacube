@@ -92,9 +92,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		moving = false
 		queue_redraw()
 	)
-	for tile in path:
-		coloured[tile] = true
 
 func _process(_delta: float) -> void:
 	if moving:
+		var cell := Vector2i(draw_pos.round())
+		coloured[cell] = true
 		queue_redraw()
