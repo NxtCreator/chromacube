@@ -21,6 +21,8 @@ var draw_pos := Vector2.ZERO
 var moving := false
 var floor_count := 0
 var coloured := {}
+var tween: Tween
+var won := true
 
 func is_floor(pos: Vector2i) -> bool:
 	return grid[pos.y][pos.x] == "."
@@ -32,6 +34,17 @@ func slide(from: Vector2i, dir: Vector2i) -> Array[Vector2i]:
 		pos += dir
 		path.append(pos)
 	return path
+	
+func reset_state() -> void:
+	player_pos = player_start
+	draw_pos = player_start
+	coloured = {}
+	coloured[player_start] = true
+	moving = false
+	won = false
+	if tween:
+		tween.kill()
+	queue_redraw()
 
 func _ready() -> void:
 	for y in level.size():
@@ -53,6 +66,7 @@ func _ready() -> void:
 	player_pos = player_start
 	draw_pos = Vector2(player_start)
 	coloured[player_start] = true
+	reset_state()
 
 func _draw() -> void:
 	for y in grid.size():
@@ -69,6 +83,9 @@ func _draw() -> void:
 	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
+		reset_state()
+		return
 	if moving: return
 	var dir := Vector2i.ZERO
 	if event.is_action_pressed("ui_left"):
@@ -86,12 +103,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	player_pos = path.back()
 	moving = true
-	var tween := create_tween()
+	tween = create_tween()
 	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
 	tween.finished.connect(func(): 
 		moving = false
 		queue_redraw()
 		if coloured.size() == floor_count:
+			won = true
 			print("Congrats! You win")
 	)
 
