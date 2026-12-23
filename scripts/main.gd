@@ -63,6 +63,15 @@ var coloured := {}
 var tween: Tween
 var won := true
 
+func touches_floor(x: int, y: int) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			if dx == 0 and dy == 0:
+				continue
+			if is_floor(Vector2i(x + dx, y + dy)):
+				return true
+	return false
+
 func load_level(index: int) -> void:
 	grid.clear()
 	floor_count = 0
@@ -123,6 +132,8 @@ func widest_row(arr: Array) -> int:
 
 func _ready() -> void:
 	load_level(0)
+	print(touches_floor(0, 0))     # corner wall of level 1
+	print(touches_floor(-5, -5))   # far outside the map
 
 
 func _draw() -> void:
