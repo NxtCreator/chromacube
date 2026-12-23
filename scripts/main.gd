@@ -2,17 +2,32 @@ extends Node2D
 
 const TILE := 48
 
-var level := [
-	"#########",
-	"#...#...#",
-	"#.#.#.#.#",
-	"#.......#",
-	"###.#.###",
-	"#...#...#",
-	"#.#####.#",
-	"#...P...#",
-	"#########"
+var levels := [
+	[
+		"#########",
+		"#...#...#",
+		"#.#.#.#.#",
+		"#.......#",
+		"###.#.###",
+		"#...#...#",
+		"#.#####.#",
+		"#...P...#",
+		"#########"
+	],
+	[
+		"#########",
+		"#...#...#",
+		"#.#.#.#.#",
+		"#.......#",
+		"###.#.###",
+		"#...#...#",
+		"#.#####.#",
+		"#...P...#",
+		"#########"
+	],
 ]
+
+var current_level := 0
 
 var grid := []
 var player_start := Vector2i.ZERO
@@ -23,6 +38,31 @@ var floor_count := 0
 var coloured := {}
 var tween: Tween
 var won := true
+
+func load_level(index: int) -> void:
+	grid.clear()
+	floor_count = 0
+	var level = levels[index]
+	for y in level.size():
+		var row := []
+		for x in level[y].length():
+			var c = level[y][x]
+			if c == "P":
+				player_start = Vector2i(x, y)
+				c = "."
+			if c == ".":
+				floor_count += 1
+			row.append(c)
+		grid.append(row)
+		
+	var screen_size := get_viewport_rect().size
+	var level_size := Vector2(grid[0].size() * TILE, grid.size() * TILE)
+	var offset = (screen_size - level_size) / 2
+	global_position = offset
+	player_pos = player_start
+	draw_pos = Vector2(player_start)
+	coloured[player_start] = true
+	reset_state()
 
 func is_floor(pos: Vector2i) -> bool:
 	return grid[pos.y][pos.x] == "."
@@ -47,26 +87,8 @@ func reset_state() -> void:
 	queue_redraw()
 
 func _ready() -> void:
-	for y in level.size():
-		var row := []
-		for x in level[y].length():
-			var c = level[y][x]
-			if c == "P":
-				player_start = Vector2i(x, y)
-				c = "."
-			if c == ".":
-				floor_count += 1
-			row.append(c)
-		grid.append(row)
-		
-	var screen_size := get_viewport_rect().size
-	var level_size := Vector2(grid[0].size() * TILE, grid.size() * TILE)
-	var offset = (screen_size - level_size) / 2
-	global_position = offset
-	player_pos = player_start
-	draw_pos = Vector2(player_start)
-	coloured[player_start] = true
-	reset_state()
+	load_level(0)
+
 
 func _draw() -> void:
 	for y in grid.size():
