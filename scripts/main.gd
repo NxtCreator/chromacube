@@ -133,9 +133,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if coloured.size() == floor_count:
 			won = true
 			await get_tree().create_timer(1.0).timeout
+			if not won:
+				return
+			if current_level + 1 >= levels.size():
+				print("You beat the game")
+				return
 			current_level += 1
 			load_level(current_level)
-			print("Level: ", current_level)
 	)
 
 func _process(_delta: float) -> void:
