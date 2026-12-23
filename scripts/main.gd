@@ -132,7 +132,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		queue_redraw()
 		if coloured.size() == floor_count:
 			won = true
-			print("Congrats! You win")
+			await get_tree().create_timer(1.0).timeout
+			current_level += 1
+			load_level(current_level)
+			print("Level: ", current_level)
 	)
 
 func _process(_delta: float) -> void:
