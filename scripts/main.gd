@@ -140,21 +140,19 @@ func _ready() -> void:
 func _draw() -> void:
 	for y in grid.size():
 		for x in grid[y].size():
-			var colour
+			var rect := Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE))
 			if grid[y][x] == "#":
+				var colour := Color("#1c1c28")
 				if touches_floor(x, y):
 					colour = Color("#404855")
-				else:
-					colour = Color("#1c1c28")
-					
-			elif grid[y][x] == '.':
+				draw_rect(rect, colour)
+			elif grid[y][x] == ".":
 				var tex = tex_floor
 				if Vector2i(x, y) in coloured:
 					tex = text_floor_coloured
-				draw_texture_rect(tex, Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), false)
-			draw_rect(Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), colour)
+				draw_texture_rect(tex, rect, false)
 	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
-
+	
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		reset_state()
