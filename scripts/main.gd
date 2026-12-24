@@ -1,6 +1,9 @@
 extends Node2D
 
-const TILE := 48
+const TILE := 64
+
+var tex_floor := preload("res://art/floor_clean.png")
+var text_floor_coloured := preload("res://art/brick.png")
 
 var levels := [
 	[
@@ -145,10 +148,10 @@ func _draw() -> void:
 					colour = Color("#1c1c28")
 					
 			elif grid[y][x] == '.':
+				var tex = tex_floor
 				if Vector2i(x, y) in coloured:
-					colour = Color("#fe8a7f")
-				else:
-					colour = Color("#897456")
+					tex = text_floor_coloured
+				draw_texture_rect(tex, Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), false)
 			draw_rect(Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE)), colour)
 	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
 
