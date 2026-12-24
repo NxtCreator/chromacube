@@ -1,6 +1,14 @@
 extends Node2D
 
 const TILE := 64
+const BIT_N := 1
+const BIT_E := 2
+const BIT_S := 4
+const BIT_W := 8
+const BIT_NW := 16
+const BIT_NE := 32
+const BIT_SE := 64
+const BIT_SW := 128
 
 var tex_floor := preload("res://art/floor_clean.png")
 var text_floor_coloured := preload("res://art/brick.png")
@@ -65,6 +73,26 @@ var floor_count := 0
 var coloured := {}
 var tween: Tween
 var won := true
+
+func  border_mask(x: int, y: int) -> int:
+	var mask := 0
+	var n := is_floor(Vector2i(x, y - 1))
+	var e := is_floor(Vector2i(x + 1, y))
+	var s := is_floor(Vector2i(x, y + 1))
+	var w := is_floor(Vector2i(x - 1, y))
+	if n: mask += BIT_N
+	if e: mask += BIT_E
+	if s: mask += BIT_S
+	if w: mask += BIT_W
+	if is_floor(Vector2i(x - 1, y - 1)) and not n and not w:
+		mask += BIT_NW
+	if is_floor(Vector2i(x + 1, y - 1)) and not n and not e:
+		mask += BIT_NE
+	if is_floor(Vector2i(x + 1, y + 1)) and not s and not e:
+		mask += BIT_SE
+	if is_floor(Vector2i(x - 1, y + 1)) and not s and not w:
+		mask += BIT_SW
+	return mask
 
 func touches_floor(x: int, y: int) -> bool:
 	for dy in range(-1, 2):
@@ -135,6 +163,10 @@ func widest_row(arr: Array) -> int:
 
 func _ready() -> void:
 	load_level(0)
+	print(border_mask(1, 0))   # a top-border wall: floor is south, so 4
+	print(border_mask(2, 2))   # wall surrounded by floor on 4 sides: 15
+	print(border_mask(0, 0))   # corner wall touching floor only at its SE corner: 64
+	print(border_mask(4, 6))   # S floor + NW and NE corners: 4 + 16 + 32 = 52
 
 
 func _draw() -> void:
