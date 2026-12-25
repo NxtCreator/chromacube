@@ -21,3 +21,27 @@ SPACE: play again
 ESC: back to start"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StartScreen" type="CanvasLayer" parent="." unique_id=737417359]
+
+[node name="ColorRect" type="ColorRect" parent="StartScreen" unique_id=2081641897]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12156863, 0.12156863, 0.15686275, 1)
+
+[node name="Label" type="Label" parent="StartScreen" unique_id=1244661101]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ChromaCube
+
+Slide. Colour every tile.
+
+SPACE: start"
+horizontal_alignment = 1
+vertical_alignment = 1

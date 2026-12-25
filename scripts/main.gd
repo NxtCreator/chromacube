@@ -79,7 +79,8 @@ var tex_background := preload("res://art/background.png")
 var border_tex := {}
 
 enum State { START, PLAYING, END }
-var state := State.PLAYING
+var state := State.START
+@onready var start_screen := $StartScreen
 
 @onready var end_screen := $EndScreen
 
@@ -218,6 +219,12 @@ func _draw() -> void:
 	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if state == State.START:
+		if event.is_action_pressed("ui_accept"):
+			start_screen.visible = false
+			state = State.PLAYING
+		return
+		
 	if state == State.END:
 		if event.is_action_pressed("ui_accept"):
 			end_screen.visible = false
