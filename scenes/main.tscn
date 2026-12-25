@@ -2,6 +2,31 @@
 
 [ext_resource type="Script" uid="uid://ge3hagj3kawc" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="FontFile" uid="uid://ch1q18tnm68cw" path="res://fonts/LondrinaSolid-Black.ttf" id="2_0wfyh"]
+[ext_resource type="FontFile" uid="uid://cq8y3aw5fwnbl" path="res://fonts/PatrickHand-Regular.ttf" id="3_sugp2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62jd7"]
+bg_color = Color(0.5529412, 0.42745098, 0.94509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7254902, 0.654902, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s0rbt"]
+bg_color = Color(0.4627451, 0.32941177, 0.8627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7254902, 0.654902, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qktli"]
+bg_color = Color(0.64705884, 0.54901963, 0.96862745, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.7254902, 0.654902, 1, 1)
 
 [node name="Main" type="Node2D" unique_id=712631151]
 script = ExtResource("1_o5qli")
@@ -40,15 +65,50 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 12
 alignment = 1
 
-[node name="RichTextLabel" type="RichTextLabel" parent="StartScreen/ColorRect/VBoxContainer" unique_id=1985489955]
+[node name="Title" type="RichTextLabel" parent="StartScreen/ColorRect/VBoxContainer" unique_id=1985489955]
 layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_0wfyh")
 theme_override_font_sizes/normal_font_size = 110
 bbcode_enabled = true
 text = "[center][color=#d4d4dc]CHROMA[/color][color=#8f6fe0]CUBE[/color][/center]"
 fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StartScreen/ColorRect/VBoxContainer" unique_id=964370696]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="StartScreen/ColorRect/VBoxContainer/HBoxContainer" unique_id=480523024]
+custom_minimum_size = Vector2(180, 3)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5411765, 0.5254902, 0.627451, 1)
+
+[node name="Label" type="Label" parent="StartScreen/ColorRect/VBoxContainer/HBoxContainer" unique_id=1746749826]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5411765, 0.5254902, 0.627451, 1)
+theme_override_fonts/font = ExtResource("3_sugp2")
+theme_override_font_sizes/font_size = 32
+text = "Color the world!"
+
+[node name="ColorRect2" type="ColorRect" parent="StartScreen/ColorRect/VBoxContainer/HBoxContainer" unique_id=1307863254]
+custom_minimum_size = Vector2(180, 3)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5411765, 0.5254902, 0.627451, 1)
+
+[node name="StartButton" type="Button" parent="StartScreen/ColorRect/VBoxContainer" unique_id=993804196]
+layout_mode = 2
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_sugp2")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_62jd7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s0rbt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qktli")
+text = "START GAME"
 
 [node name="Label" type="Label" parent="StartScreen" unique_id=1244661101]
 visible = false
@@ -64,3 +124,5 @@ Slide. Colour every tile.
 SPACE: start"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="StartScreen/ColorRect/VBoxContainer/StartButton" to="." method="start_game"]

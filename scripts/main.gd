@@ -84,6 +84,13 @@ var state := State.START
 
 @onready var end_screen := $EndScreen
 
+func start_game() -> void:
+	start_screen.visible = false
+	end_screen.visible = false
+	current_level = 0
+	load_level(current_level)
+	state = State.PLAYING
+
 func cell(x: int, y: int) -> String:
 	if y < 0 or y >= grid.size() or x < 0 or x >= grid[y].size():
 		return "#"
@@ -221,18 +228,11 @@ func _draw() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if state == State.START:
 		if event.is_action_pressed("ui_accept"):
-			start_screen.visible = false
-			state = State.PLAYING
-			current_level = 0
-			load_level(current_level)
-		return
+			start_game()
 		
 	if state == State.END:
 		if event.is_action_pressed("ui_accept"):
-			end_screen.visible = false
-			current_level = 0
-			load_level(current_level)
-			state = State.PLAYING
+			start_game()
 		if event.is_action_pressed("ui_cancel"):
 			end_screen.visible = false
 			start_screen.visible = true
