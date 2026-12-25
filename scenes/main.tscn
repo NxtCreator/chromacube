@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwvkvi6u6tsbv"]
 
 [ext_resource type="Script" uid="uid://ge3hagj3kawc" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="FontFile" uid="uid://ch1q18tnm68cw" path="res://fonts/LondrinaSolid-Black.ttf" id="2_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=712631151]
 script = ExtResource("1_o5qli")
@@ -32,7 +33,25 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.12156863, 0.12156863, 0.15686275, 1)
 
+[node name="VBoxContainer" type="VBoxContainer" parent="StartScreen/ColorRect" unique_id=1692773539]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="StartScreen/ColorRect/VBoxContainer" unique_id=1985489955]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_0wfyh")
+theme_override_font_sizes/normal_font_size = 110
+bbcode_enabled = true
+text = "[center][color=#d4d4dc]CHROMA[/color][color=#8f6fe0]CUBE[/color][/center]"
+fit_content = true
+
 [node name="Label" type="Label" parent="StartScreen" unique_id=1244661101]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
