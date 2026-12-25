@@ -65,6 +65,7 @@ var levels := [
 var current_level := 0
 
 var grid := []
+var grid_width: int
 var player_start := Vector2i.ZERO
 var player_pos := Vector2i.ZERO
 var draw_pos := Vector2.ZERO
@@ -77,6 +78,10 @@ var won := true
 var tex_background := preload("res://art/background.png")
 var border_tex := {}
 
+func cell(x: int, y: int) -> String:
+	if y < 0 or y >= grid.size() or x < 0 or x >= grid[y].size():
+		return "#"
+	return grid[y][x]
 
 func build_border_tex() -> void:
 	var table := {
@@ -125,6 +130,7 @@ func touches_floor(x: int, y: int) -> bool:
 
 func load_level(index: int) -> void:
 	grid.clear()
+	grid_width = 0
 	floor_count = 0
 	var level = levels[index]
 	for y in level.size():
@@ -138,6 +144,9 @@ func load_level(index: int) -> void:
 				floor_count += 1
 			row.append(c)
 		grid.append(row)
+		
+	for row in grid:
+		grid_width = max(grid_width, row.size())
 		
 	var screen_size := get_viewport_rect().size
 	var level_size := Vector2(widest_row(grid) * TILE, grid.size() * TILE)
@@ -187,16 +196,16 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	for y in grid.size():
-		for x in grid[y].size():
+	for y in range(-1, grid.size() + 1):
+		for x in range(-1, grid_width + 1):
 			var rect := Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE))
-			if grid[y][x] == "#":
+			if cell(x, y) != ".":
 				var mask := border_mask(x, y)
 				var tex = tex_background
 				if mask != 0:
 					tex = border_tex.get(mask)
 				draw_texture_rect(tex, rect, false)
-			elif grid[y][x] == ".":
+			elif cell(x, y) == ".":
 				var tex = tex_floor
 				if Vector2i(x, y) in coloured:
 					tex = text_floor_coloured
