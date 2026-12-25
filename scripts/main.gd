@@ -74,6 +74,26 @@ var coloured := {}
 var tween: Tween
 var won := true
 
+var tex_background := preload("res://art/background.png")
+var border_tex := {}
+
+
+func build_border_tex() -> void:
+	var table := {
+		1: "side_bar_top", 2: "side_bar_right", 4: "side_bar_bottom", 8: "side_bar_left",
+		3: "l_shape_top_right", 6: "l_shape_bottom_right", 12: "l_shape_bottom_left", 9: "l_shape_top_left",
+		5: "double_bar_flat", 10: "double_bar_upright",
+		7: "open_frame_open_left", 14: "open_frame_open_top", 13: "open_frame_open_right", 11: "open_frame_open_bottom",
+		15: "square_ring",
+		16: "corner_top_left", 32: "corner_top_right", 64: "corner_bottom_right", 128: "corner_bottom_left",
+		48: "corners_pair_top", 96: "corners_pair_right", 192: "corners_pair_bottom", 144: "corners_pair_left",
+		240: "four_corners",
+		52: "corners_bar_bar_bottom", 104: "corners_bar_bar_left", 146: "corners_bar_bar_right", 193: "corners_bar_bar_top",
+		36: "bar_bottom_corner_top_right",
+	}
+	for mask in table:
+		border_tex[mask] = load("res://art/%s.png" % table[mask])
+
 func  border_mask(x: int, y: int) -> int:
 	var mask := 0
 	var n := is_floor(Vector2i(x, y - 1))
@@ -163,10 +183,7 @@ func widest_row(arr: Array) -> int:
 
 func _ready() -> void:
 	load_level(0)
-	print(border_mask(1, 0))   # a top-border wall: floor is south, so 4
-	print(border_mask(2, 2))   # wall surrounded by floor on 4 sides: 15
-	print(border_mask(0, 0))   # corner wall touching floor only at its SE corner: 64
-	print(border_mask(4, 6))   # S floor + NW and NE corners: 4 + 16 + 32 = 52
+	build_border_tex()
 
 
 func _draw() -> void:
@@ -174,10 +191,11 @@ func _draw() -> void:
 		for x in grid[y].size():
 			var rect := Rect2(Vector2(x, y) * TILE, Vector2(TILE, TILE))
 			if grid[y][x] == "#":
-				var colour := Color("#1c1c28")
-				if touches_floor(x, y):
-					colour = Color("#404855")
-				draw_rect(rect, colour)
+				var mask := border_mask(x, y)
+				var tex = tex_background
+				if mask != 0:
+					tex = border_tex.get(mask)
+				draw_texture_rect(tex, rect, false)
 			elif grid[y][x] == ".":
 				var tex = tex_floor
 				if Vector2i(x, y) in coloured:
