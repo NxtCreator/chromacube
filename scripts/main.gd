@@ -223,6 +223,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_accept"):
 			start_screen.visible = false
 			state = State.PLAYING
+			current_level = 0
+			load_level(current_level)
 		return
 		
 	if state == State.END:
@@ -231,6 +233,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			current_level = 0
 			load_level(current_level)
 			state = State.PLAYING
+		if event.is_action_pressed("ui_cancel"):
+			end_screen.visible = false
+			start_screen.visible = true
+			state = State.START
 		return
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		reset_state()
