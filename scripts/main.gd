@@ -78,6 +78,11 @@ var won := true
 var tex_background := preload("res://art/background.png")
 var border_tex := {}
 
+enum State { START, PLAYING, END }
+var state := State.PLAYING
+
+@onready var end_screen := $EndScreen
+
 func cell(x: int, y: int) -> String:
 	if y < 0 or y >= grid.size() or x < 0 or x >= grid[y].size():
 		return "#"
@@ -213,6 +218,13 @@ func _draw() -> void:
 	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if state == State.END:
+		if event.is_action_pressed("ui_accept"):
+			end_screen.visible = false
+			current_level = 0
+			load_level(current_level)
+			state = State.PLAYING
+		return
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		reset_state()
 		return
@@ -245,7 +257,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not won:
 				return
 			if current_level + 1 >= levels.size():
-				print("You beat the game")
+				state = State.END
+				end_screen.visible = true
 				return
 			current_level += 1
 			load_level(current_level)

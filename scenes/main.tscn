@@ -4,3 +4,20 @@
 
 [node name="Main" type="Node2D" unique_id=712631151]
 script = ExtResource("1_o5qli")
+
+[node name="EndScreen" type="CanvasLayer" parent="." unique_id=201088927]
+visible = false
+
+[node name="Label" type="Label" parent="EndScreen" unique_id=241700910]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "You colored the world!
+
+SPACE: play again
+ESC: back to start"
+horizontal_alignment = 1
+vertical_alignment = 1
