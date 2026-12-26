@@ -77,6 +77,7 @@ var won := true
 
 var tex_background := preload("res://art/background.png")
 var border_tex := {}
+var tex_player := preload("res://art/cube.png")
 
 enum State { START, PLAYING, END }
 var state := State.START
@@ -245,7 +246,7 @@ func _draw() -> void:
 				if Vector2i(x, y) in coloured:
 					tex = text_floor_coloured
 				draw_texture_rect(tex, rect, false)
-	draw_rect(Rect2(draw_pos * TILE + Vector2(6, 6), Vector2(TILE - 12, TILE - 12)), Color("#866b9c"))
+	draw_texture_rect(tex_player, Rect2(draw_pos * TILE, Vector2(TILE, TILE)), false)
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if state == State.START:
