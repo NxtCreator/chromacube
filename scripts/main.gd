@@ -82,9 +82,19 @@ enum State { START, PLAYING, END }
 var state := State.START
 var last_cell := Vector2i.ZERO
 var slide_dir := Vector2i.ZERO
+var level_offset := Vector2.ZERO
+var shake_tween : Tween
 
 @onready var start_screen := $StartScreen
 @onready var end_screen := $EndScreen
+
+func shake() -> void:
+	if shake_tween:
+		shake_tween.kill()
+	global_position = level_offset
+	shake_tween = create_tween()
+	for i in 4:
+		global_position
 
 func color_to(target: Vector2i) -> void:
 	while last_cell != target:
@@ -177,6 +187,8 @@ func load_level(index: int) -> void:
 	var level_size := Vector2(widest_row(grid) * TILE, grid.size() * TILE)
 	var offset = (screen_size - level_size) / 2
 	global_position = offset
+	level_offset = offset
+	print(level_offset)
 	player_pos = player_start
 	draw_pos = Vector2(player_start)
 	coloured[player_start] = true
