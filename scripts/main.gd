@@ -80,8 +80,10 @@ var border_tex := {}
 
 enum State { START, PLAYING, END }
 var state := State.START
-@onready var start_screen := $StartScreen
+var last_cell := Vector2i.ZERO
+var slide_dir := Vector2i.ZERO
 
+@onready var start_screen := $StartScreen
 @onready var end_screen := $EndScreen
 
 func start_game() -> void:
@@ -256,13 +258,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		dir = Vector2i.DOWN
 	if dir == Vector2i.ZERO:
 		return
+	last_cell = player_pos
+	slide_dir = dir
 	var path := slide(player_pos, dir)
 	if path.is_empty():
 		return
 	player_pos = path.back()
 	moving = true
 	tween = create_tween()
-	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
+	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.01)
 	tween.finished.connect(func(): 
 		moving = false
 		coloured[player_pos] = true
@@ -283,5 +287,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if moving:
 		var cell := Vector2i(draw_pos.round())
-		coloured[cell] = true
+		while last_cell != cell:
+			last_cell += slide_dir
+			coloured[last_cell] = true
 		queue_redraw()
