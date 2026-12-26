@@ -91,6 +91,11 @@ func start_game() -> void:
 	load_level(current_level)
 	state = State.PLAYING
 
+func go_to_start() -> void:
+	end_screen.visible = false
+	start_screen.visible = true
+	state = State.START
+
 func cell(x: int, y: int) -> String:
 	if y < 0 or y >= grid.size() or x < 0 or x >= grid[y].size():
 		return "#"
@@ -234,9 +239,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_accept"):
 			start_game()
 		if event.is_action_pressed("ui_cancel"):
-			end_screen.visible = false
-			start_screen.visible = true
-			state = State.START
+			go_to_start()
 		return
 	if event is InputEventKey and event.pressed and event.keycode == KEY_R:
 		reset_state()

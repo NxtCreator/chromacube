@@ -29,25 +29,105 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.7254902, 0.654902, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2x4p"]
+bg_color = Color(0.16470589, 0.16470589, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5411765, 0.5254902, 0.627451, 1)
+
 [node name="Main" type="Node2D" unique_id=712631151]
 script = ExtResource("1_o5qli")
 
 [node name="EndScreen" type="CanvasLayer" parent="." unique_id=201088927]
 visible = false
 
-[node name="Label" type="Label" parent="EndScreen" unique_id=241700910]
+[node name="ColorRect" type="ColorRect" parent="EndScreen" unique_id=568374615]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 48
-text = "You colored the world!
+color = Color(0.12156863, 0.12156863, 0.15686275, 1)
 
-SPACE: play again
-ESC: back to start"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="EndScreen/ColorRect" unique_id=175587525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="RichTextLabel" parent="EndScreen/ColorRect/VBoxContainer" unique_id=1712630538]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_0wfyh")
+theme_override_font_sizes/normal_font_size = 110
+bbcode_enabled = true
+text = "[center][color=#d4d4dc]YOU[/color] [color=#8f6fe0]DID IT![/color][/center]"
+fit_content = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EndScreen/ColorRect/VBoxContainer" unique_id=1481787086]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="EndScreen/ColorRect/VBoxContainer/HBoxContainer" unique_id=1700055893]
+custom_minimum_size = Vector2(180, 3)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5411765, 0.5254902, 0.627451, 1)
+
+[node name="Subtitle" type="Label" parent="EndScreen/ColorRect/VBoxContainer/HBoxContainer" unique_id=641934222]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5411765, 0.5254902, 0.627451, 1)
+theme_override_fonts/font = ExtResource("3_sugp2")
+theme_override_font_sizes/font_size = 32
+text = "You brought color back to the world"
+
+[node name="ColorRect2" type="ColorRect" parent="EndScreen/ColorRect/VBoxContainer/HBoxContainer" unique_id=990762300]
+custom_minimum_size = Vector2(180, 3)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.5411765, 0.5254902, 0.627451, 1)
+
+[node name="TextureRect" type="TextureRect" parent="EndScreen/ColorRect/VBoxContainer" unique_id=2096309873]
+texture_filter = 2
+custom_minimum_size = Vector2(260, 260)
+layout_mode = 2
+texture = ExtResource("4_jyhfs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer2" type="Control" parent="EndScreen/ColorRect/VBoxContainer" unique_id=1538233930]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="PlayAgain" type="Button" parent="EndScreen/ColorRect/VBoxContainer" unique_id=768960803]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_sugp2")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_62jd7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s0rbt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qktli")
+text = "PLAY AGAIN"
+
+[node name="MainMenu" type="Button" parent="EndScreen/ColorRect/VBoxContainer" unique_id=477488078]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_fonts/font = ExtResource("3_sugp2")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2x4p")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s0rbt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qktli")
+text = "MAIN MENU"
 
 [node name="StartScreen" type="CanvasLayer" parent="." unique_id=737417359]
 
@@ -144,4 +224,6 @@ SPACE: start"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[connection signal="pressed" from="EndScreen/ColorRect/VBoxContainer/PlayAgain" to="." method="start_game"]
+[connection signal="pressed" from="EndScreen/ColorRect/VBoxContainer/MainMenu" to="." method="go_to_start"]
 [connection signal="pressed" from="StartScreen/ColorRect/VBoxContainer/StartButton" to="." method="start_game"]
