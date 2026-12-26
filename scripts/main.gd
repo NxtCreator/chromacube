@@ -86,6 +86,11 @@ var slide_dir := Vector2i.ZERO
 @onready var start_screen := $StartScreen
 @onready var end_screen := $EndScreen
 
+func color_to(target: Vector2i) -> void:
+	while last_cell != target:
+		last_cell += slide_dir
+		coloured[last_cell] = true
+
 func start_game() -> void:
 	start_screen.visible = false
 	end_screen.visible = false
@@ -266,10 +271,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	player_pos = path.back()
 	moving = true
 	tween = create_tween()
-	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.01)
+	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
 	tween.finished.connect(func(): 
 		moving = false
-		coloured[player_pos] = true
+		color_to(player_pos)
 		queue_redraw()
 		if coloured.size() == floor_count:
 			won = true
@@ -287,7 +292,5 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if moving:
 		var cell := Vector2i(draw_pos.round())
-		while last_cell != cell:
-			last_cell += slide_dir
-			coloured[last_cell] = true
+		color_to(cell)
 		queue_redraw()
