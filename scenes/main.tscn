@@ -101,6 +101,10 @@ layout_mode = 2
 size_flags_vertical = 4
 color = Color(0.5411765, 0.5254902, 0.627451, 1)
 
+[node name="Spacer" type="Control" parent="StartScreen/ColorRect/VBoxContainer" unique_id=1182249187]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
 [node name="TextureRect" type="TextureRect" parent="StartScreen/ColorRect/VBoxContainer" unique_id=435005117]
 texture_filter = 2
 custom_minimum_size = Vector2(260, 260)
@@ -108,6 +112,10 @@ layout_mode = 2
 texture = ExtResource("4_jyhfs")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Spacer2" type="Control" parent="StartScreen/ColorRect/VBoxContainer" unique_id=1903307030]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
 
 [node name="StartButton" type="Button" parent="StartScreen/ColorRect/VBoxContainer" unique_id=993804196]
 custom_minimum_size = Vector2(320, 64)
