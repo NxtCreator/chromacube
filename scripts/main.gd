@@ -89,12 +89,11 @@ var shake_tween : Tween
 @onready var end_screen := $EndScreen
 
 func shake() -> void:
-	if shake_tween:
-		shake_tween.kill()
-	global_position = level_offset
-	shake_tween = create_tween()
+	var t := create_tween()
 	for i in 4:
-		global_position
+		var jolt := Vector2(randf_range(-6, 6), randf_range(-6, 6))
+		t.tween_property(self, "global_position", level_offset + jolt, 0.04)
+	t.tween_property(self, "global_position", level_offset, 0.04)
 
 func color_to(target: Vector2i) -> void:
 	while last_cell != target:
@@ -188,7 +187,6 @@ func load_level(index: int) -> void:
 	var offset = (screen_size - level_size) / 2
 	global_position = offset
 	level_offset = offset
-	print(level_offset)
 	player_pos = player_start
 	draw_pos = Vector2(player_start)
 	coloured[player_start] = true
@@ -286,6 +284,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	tween.tween_property(self, "draw_pos", Vector2(player_pos), path.size() * 0.1)
 	tween.finished.connect(func(): 
 		moving = false
+		shake()
 		color_to(player_pos)
 		queue_redraw()
 		if coloured.size() == floor_count:
